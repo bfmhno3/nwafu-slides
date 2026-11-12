@@ -72,14 +72,68 @@
       curve.line((x0 * 1pt, top-y * 1pt)),
       curve.close(),
     ))
-    poly(
-      curve-pts(
-        t => (x0 + L - 1.75 + r * cx(rFP(t), t), 244.66 - r * cyd(rFP(t), t)),
-        270deg,
-        210deg,
-      ),
+    // Tip, from SCU box@progressbarDc. Its local origin is the bar's top edge at
+    // the end of the played part; local y points up. The picture is clipped to
+    // x in [-5, 1.5], y in [-3, 0.01] (TeX pt, scaled by `s`).
+    let s = 0.99626
+    let to-block(x, y) = (x + 5 * s, 0.01 * s - y)
+    let edge-local(t) = (3 * s * cx(rFP(t), t), 3 * s * cyd(rFP(t), t))
+    let edge(t) = {
+      let (x, y) = edge-local(t)
+      to-block(x, y + 0.01 * s)
+    }
+    let pts(arr) = arr.map(p => (p.at(0) * 1pt, p.at(1) * 1pt))
+    let bulb = poly(
+      curve-pts(edge, 270deg, 210deg)
+        + pts((to-block(0, 0.01 * s),))
+        + curve-pts(
+          t => to-block(1.5 * s * calc.cos(t), (-1.49 + 1.5 * calc.sin(t)) * s),
+          90deg,
+          -90deg,
+        ),
       fill: gradient.linear(pal.intersperse, pal.background),
-      stroke: 0.3pt + pal.background,
+    )
+    let (px, py) = edge-local(210deg)
+    let (cx0, cy0) = (
+      px - 1.5 * s * calc.cos(260deg),
+      py - 0.6 * s * calc.sin(260deg),
+    )
+    let outline = (
+      curve-pts(
+        t => to-block(0.8 * s * calc.cos(t), (-3.3 + 0.3 * calc.sin(t)) * s),
+        0deg,
+        84deg,
+      )
+        + curve-pts(
+          t => {
+            let (x, y) = edge-local(t)
+            to-block(x, y)
+          },
+          270deg,
+          210deg,
+        )
+        + curve-pts(
+          t => to-block(
+            cx0 + 1.5 * s * calc.cos(t),
+            cy0 + 0.6 * s * calc.sin(t),
+          ),
+          260deg,
+          220deg,
+          n: 12,
+        )
+    )
+    place(
+      top + left,
+      dx: (x0 + L - 5 * s) * 1pt,
+      dy: (top-y - 0.01 * s) * 1pt,
+      block(width: 6.5 * s * 1pt, height: 3.01 * s * 1pt, clip: true, {
+        bulb
+        place(top + left, curve(
+          stroke: 0.3pt + pal.background,
+          curve.move(outline.first()),
+          ..outline.slice(1).map(p => curve.line(p)),
+        ))
+      }),
     )
   }
 
