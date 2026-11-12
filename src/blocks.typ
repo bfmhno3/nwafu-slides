@@ -151,18 +151,12 @@
               fill: st.palette.normal-text,
             )
             set par(leading: 9.465pt - 7.97pt, spacing: 9.465pt - 7.97pt)
-            show raw.line: line => {
-              box(width: 0pt, place(
-                top + right,
-                dx: -1.99pt,
-                dy: 0.8 * (7.97 - 5.978) * 1pt,
-                text(
-                  size: sizes.tiny,
-                  fill: accent,
-                  number-type: "old-style",
-                  str(line.number),
-                ),
-              ))
+            // Line numbers hang left of the code, on the line's own baseline.
+            show raw.line: line => context {
+              let num = text(size: sizes.tiny, fill: accent, str(line.number))
+              h(-measure(num).width - 1.99pt)
+              num
+              h(1.99pt)
               line.body
             }
             it.body
