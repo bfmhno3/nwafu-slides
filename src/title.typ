@@ -113,10 +113,9 @@
     place(top + right, dx: -8.97pt, dy: 10.2pt, box(
       height: 29.89pt,
       align(horizon, text(
-        font: st.fonts.kai,
-        weight: "bold",
-        size: 25pt,
-        tracking: 0.3em,
+        font: st.fonts.motto,
+        size: 32pt,
+        tracking: 0.4em,
         fill: tint(pal.secondary-auxiliary, 30%),
         st.motto,
       )),

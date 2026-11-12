@@ -56,7 +56,7 @@ Palette roles (`make-palette`): `auxiliary` = grey 50%, `secondary-auxiliary` = 
 | `green` | green | blue | leaf | gold |
 | `gold` | gold | green | leaf | blue |
 
-Fonts (`default-fonts`): Latin Roboto, CJK Noto Sans CJK SC, mono Ubuntu Mono, math Latin Modern Math, kai 霞鶩文楷 (LXGW WenKai family name as listed by `typst fonts`), icons Font Awesome 5 Free Solid, brands Font Awesome 5 Brands.
+Fonts (`default-fonts`): Latin Roboto, CJK Noto Sans CJK SC, mono Ubuntu Mono, math Latin Modern Math, kai 霞鶩文楷 (LXGW WenKai family name as listed by `typst fonts`), motto Zhi Mang Xing (cursive brush face from `google-fonts`, title-page motto only), icons Font Awesome 5 Free Solid, brands Font Awesome 5 Brands.
 
 Sizes in pt (`sizes`): tiny 5.978, scriptsize 7.970, footnotesize 8.966, small 9.963, normalsize 10.909, large 11.955, Large 14.346, LARGE 17.215, huge 20.663, Huge 24.787.
 

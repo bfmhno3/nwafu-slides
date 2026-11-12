@@ -18,6 +18,7 @@
   cjk: "Noto Sans CJK SC",
   mono: "Ubuntu Mono",
   math: "Latin Modern Math",
+  motto: "Zhi Mang Xing", // Google Fonts cursive brush face, used for the title-page motto
   kai: "霞鶩文楷", // family name of LXGW WenKai as listed by `typst fonts`
   icons: "Font Awesome 5 Free Solid",
   brands: "Font Awesome 5 Brands",

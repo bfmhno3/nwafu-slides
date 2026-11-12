@@ -26,6 +26,7 @@
             lmmath
             font-awesome_5
             lxgw-wenkai
+            (google-fonts.override { fonts = [ "ZhiMangXing" ]; })
           ];
         in
         {
