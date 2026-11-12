@@ -17,6 +17,9 @@ watch:
 fidelity:
     mkdir -p out && typst compile {{ typst_flags }} tests/fidelity/scu-port.typ out/scu-port.pdf
 
+landmarks:
+    for f in assets/source/landmarks/*.png; do magick "$f" -trim +repage -bordercolor white -border 12 -resize 1500x -colorspace Gray -level 12%,100% -negate -background '#5f6a62' -alpha shape -strip "assets/landmarks/$(basename "$f")"; done
+
 thumbnail:
     typst compile {{ typst_flags }} --pages 1 --ppi 250 template/main.typ thumbnail.png
 

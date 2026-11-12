@@ -6,7 +6,7 @@ Unofficial Typst (Touying 0.8) slide theme for 西北农林科技大学 (Northwe
 
 - `lib.typ`: Package entrypoint. Re-exports Touying, then the theme API (`nwafu-theme`, `slide`, `title-slide`, `outline-slide`, blocks, utilities, `sizes`, `fa`).
 - `src/`: Theme source, one concern per file: `colors` (palette, `tint`/`shade`), `fonts` (size table, font stacks, Font Awesome helpers), `shapes` (SCU curve maths, absolute placement helpers), `nav` (frame, section and subsection queries shared by header, footer and outline), `background`, `header`, `footer`, `title`, `outline`, `blocks` (theorem family, code block, color boxes), `utils`, `theme` (entry, `slide`, section hook).
-- `assets/`: Logos (`logo-name.svg`, `emblem.svg`, `name-cn-white.svg`, `emblem-watermark.svg`), the hand-drawn 三号教学楼 line art `landmark.svg`, and `code.tmTheme`.
+- `assets/`: Logos (`logo-name.svg`, `emblem.svg`, `name-cn-white.svg`, `emblem-watermark.svg`), the title-slide building sketch `landmarks/sanhao.png` (三号教学楼; an AI pen-sketch redrawing of a Commons photo, workflow in `.agent/skills/campus-landmark/SKILL.md`, sources in `assets/source/landmarks/CREDITS.md`, rebuilt with `just landmarks`), and `code.tmTheme`.
 - `template/`: Demo deck and the Typst Universe template (`main.typ`, `refs.bib`).
 - `tests/fidelity/`: Page-for-page port of SCU `main.tex` used to compare against the reference PDF.
 - `.github/workflows/ci.yml`: Runs `just check` in the Nix devShell and uploads PDFs.
@@ -23,6 +23,7 @@ just watch
 just fidelity   # tests/fidelity/scu-port.typ -> out/scu-port.pdf
 just check      # fmt-check + build + fidelity (what CI runs)
 just fmt
+just landmarks   # rebuild assets/landmarks/*.png from assets/source/landmarks/
 just thumbnail
 just ref        # download SCU main.pdf to .cache/ref/
 just compare 3  # diff our page 3 against SCU page 3 (.cache/cmp/)
@@ -35,7 +36,7 @@ There is no unit-test framework. Before submitting a visual change, run `just ch
 - The reference is SCU `main.pdf`, 453.54 × 255.12 pt. Typst `pt` equals PDF bp, so PDF measurements are used as-is. TeX `pt` from `.sty` files is multiplied by 0.99626.
 - Measure, do not eyeball: extract coordinates from the reference PDF or SCU `.sty` sources before changing a length. Keep measured numbers in the module that draws them, next to a comment naming the SCU page or `.sty` macro.
 - `tests/fidelity/scu-port.typ` must keep the same page count and order as SCU `main.pdf` (45 pages). Do not add NWAFU content to it.
-- Accepted deviations: NWAFU logos, landmark and motto; Roboto Bold in place of Roboto Black (Typst applies one weight to Latin and CJK alike); vector gradients in place of SCU's background PNGs.
+- Accepted deviations: NWAFU logos, landmark and motto; Roboto Bold in place of Roboto Black (Typst applies one weight to Latin and CJK alike); vector gradients in place of SCU's background PNGs; the landmark is a raster sketch.
 
 ## Design Constants
 

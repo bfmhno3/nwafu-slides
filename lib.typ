@@ -7,3 +7,4 @@
 #import "src/blocks.typ": *
 #import "src/utils.typ": *
 #import "src/fonts.typ": fa, fa-brand, github, sizes
+#import "src/landmarks.typ": landmark, landmark-names

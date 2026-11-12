@@ -9,6 +9,7 @@
 #import "outline.typ": outline-body
 #import "blocks.typ": block-rules, frozen, names-for, reset-section-counters
 #import "utils.typ": theme-state
+#import "landmarks.typ": landmark as landmark-image
 
 #let check-enum(name, value, allowed) = {
   if value not in allowed {
@@ -318,7 +319,7 @@
   footer-logo: image("../assets/name-cn-white.svg", width: 39.85pt),
   title-logo: image("../assets/logo-name.svg", height: 35.87pt),
   motto: [诚朴勇毅],
-  landmark: image("../assets/landmark.svg", width: 158.74pt),
+  landmark: landmark-image("sanhao"),
   code-theme: read("../assets/code.tmTheme", encoding: none),
   ..args,
   body,

@@ -70,6 +70,21 @@
   ```
 ]
 
+=== 封面建筑插图
+
+封面右下角的建筑线稿通过 `landmark` 参数更换：
+
+#code-block(title: [选择插图])[
+  ```typst
+  #show: nwafu-theme.with(
+    landmark: landmark("sanhao"), // 或 `none`,或任意 `image(..)`
+    config-info(title: [标题]),
+  )
+  ```
+]
+
+#align(center, landmark("sanhao", height: 78pt))
+
 === 字号与颜色
 
 #grid(
