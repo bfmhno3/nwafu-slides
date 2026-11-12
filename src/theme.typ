@@ -132,6 +132,90 @@
   body
 }
 
+/// Touying splits a slide body at `#pause`. The covered items it hands to the cover
+/// method are bare `enum.item`s, which Typst numbers from 1 in a fresh enum, and touying
+/// cannot rebuild an item that carries a `number`. So each top-level `+` item of a slide
+/// body is tagged with its running number (an invisible `metadata` at the start of its
+/// body), and `restore-enum-numbers` reads the tag back when covering.
+#let tag-enum-items(body) = {
+  if type(body) != content or not body.has("children") { return body }
+  if not body.children.any(c => c.func() == enum.item) { return body }
+  let n = 0
+  let out = ()
+  for c in body.children {
+    if c.func() == enum.item {
+      n += 1
+      out.push(enum.item([#metadata(n)#c.body]))
+    } else {
+      // Spaces, paragraph breaks and touying markers (pause, meanwhile) sit between
+      // items of one list; anything else ends it.
+      if not (c.func() in ([ ].func(), parbreak, metadata)) { n = 0 }
+      out.push(c)
+    }
+  }
+  out.sum(default: [])
+}
+
+/// Rewrap a covered run of tagged `+` items in an `enum` that starts at the first tag.
+#let restore-enum-numbers(it) = {
+  if type(it) != content or not it.has("children") { return it }
+  let ch = it.children
+  let idx = ch.position(c => c.func() == enum.item)
+  if idx == none { return it }
+  let lead = ch.at(idx).body
+  let tag = if lead.has("children") { lead.children.first() } else { lead }
+  if tag.func() != metadata or type(tag.value) != int { return it }
+  let end = idx
+  while (
+    end < ch.len() and ch.at(end).func() in (enum.item, [ ].func(), parbreak)
+  ) {
+    end += 1
+  }
+  let items = ch.slice(idx, end).filter(c => c.func() == enum.item)
+  (
+    ch.slice(0, idx).sum(default: [])
+      + enum(start: tag.value, ..items)
+      + ch.slice(end).sum(default: [])
+  )
+}
+
+/// Cover method: touying's alpha cover, with enum numbering kept across `#pause`.
+#let cover(self: none, it) = utils.alpha-changing-cover(
+  self: self,
+  alpha: 15%,
+  restore-enum-numbers(it),
+)
+
+/// Whether content contains a block equation, looking through the usual wrappers.
+#let has-equation(c) = {
+  if type(c) == array {
+    c.any(has-equation)
+  } else if type(c) != content {
+    false
+  } else if c.func() == math.equation {
+    true
+  } else {
+    let f = c.fields()
+    ("children", "body", "child", "caption").any(k => (
+      k in f and has-equation(f.at(k))
+    ))
+  }
+}
+
+/// Touying rewinds `counter(equation)` at every subslide of an animated slide. Each
+/// rewind reads the counter at the previous slide start, so the rewinds of all animated
+/// slides form one dependency chain that needs one layout pass per link; a deck with
+/// more than five of them never converges. Rewind the counter only on slides that
+/// actually contain an equation.
+#let frozen-counters-for(bodies) = {
+  let base = (
+    counter(heading),
+    counter(figure.where(kind: table)),
+    counter(figure.where(kind: image)),
+  )
+  if has-equation(bodies) { base + (counter(math.equation),) } else { base }
+}
+
 /// Content slide. `title: auto` shows the current level-3 heading; `none` shows no title.
 #let slide(
   title: auto,
@@ -156,6 +240,10 @@
       header: frame-header,
     ),
   )
+  let self = utils.merge-dicts(
+    self,
+    (default-frozen-counters: frozen-counters-for(bodies.pos())),
+  )
   let new-setting = body => {
     show: std.align.with(align)
     show: setting
@@ -167,7 +255,8 @@
     repeat: repeat,
     setting: new-setting,
     composer: composer,
-    ..bodies,
+    ..bodies.pos().map(tag-enum-items),
+    ..bodies.named(),
   )
 })
 
@@ -265,7 +354,7 @@
       frozen-counters: frozen,
     ),
     config-methods(
-      cover: utils.alpha-changing-cover.with(alpha: 15%),
+      cover: cover,
       alert: (self: none, it) => text(
         fill: self.store.palette.alerted-text,
         it,
