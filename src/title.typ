@@ -110,7 +110,7 @@
     place(top + left, dx: 15.94pt, dy: 10.2pt, st.title-logo)
   }
   if st.motto != none {
-    place(top + right, dx: -8.97pt, dy: 10.2pt, box(
+    place(top + right, dx: -14pt, dy: 15.2pt, box(
       height: 29.89pt,
       align(horizon, text(
         font: st.fonts.motto,
