@@ -133,33 +133,34 @@
     ))
   }
 
-  // Separator: primary fading to background, quarter-circle cap, then a long soft tail.
+  // Separator (SCU beamerinnerthemescu.sty, SepLine/SepExt). Tail first: it starts at the
+  // bar's right end and fades east; measured alpha on SCU page 1 runs 0.70 -> 0.10.
+  // Then the bar: primary -> background over its whole bounding box, with the
+  // right end rounded by a quarter circle (arc 90:0, radius 2 pt) hanging below the line.
   let sy = 111.69 - shift
   let sh = 1.99
-  let bar-w = 0.08 * page-w
-  place(top + left, dx: 15.95pt, dy: sy * 1pt, rect(
-    width: bar-w * 1pt,
-    height: sh * 1pt,
-    fill: gradient.linear(pal.primary, pal.background),
-  ))
-  place(top + left, dx: (15.95 - sh) * 1pt, dy: sy * 1pt, curve(
-    fill: pal.primary,
-    curve.move((sh * 1pt, 0pt)),
-    curve.cubic(
-      (sh * 0.4477 * 1pt, 0pt),
-      (0pt, sh * 0.4477 * 1pt),
-      (0pt, sh * 1pt),
-    ),
-    curve.line((sh * 1pt, sh * 1pt)),
-    curve.close(),
-  ))
-  place(top + left, dx: 52.23pt, dy: sy * 1pt, rect(
-    width: (124.80 - 52.23) * 1pt,
+  let x0 = 15.94
+  let sep = 0.08 * page-w
+  let k = 0.5523
+  place(top + left, dx: (x0 + sep) * 1pt, dy: sy * 1pt, rect(
+    width: 2 * sep * 1pt,
     height: sh * 1pt,
     fill: gradient.linear(
-      rgb(pal.intersperse),
-      rgb(pal.intersperse).transparentize(100%),
+      rgb(pal.intersperse).transparentize(25%),
+      rgb(pal.intersperse).transparentize(87%),
     ),
+  ))
+  place(top + left, dx: x0 * 1pt, dy: sy * 1pt, curve(
+    fill: gradient.linear(pal.primary, pal.background, space: rgb),
+    curve.move((0pt, 0pt)),
+    curve.line((sep * 1pt, 0pt)),
+    curve.cubic(
+      ((sep + k * sh) * 1pt, 0pt),
+      ((sep + sh) * 1pt, (1 - k) * sh * 1pt),
+      ((sep + sh) * 1pt, sh * 1pt),
+    ),
+    curve.line((0pt, sh * 1pt)),
+    curve.close(),
   ))
 
   let author = info.at("author", default: none)
