@@ -35,7 +35,6 @@
   code-theme: read("scu.tmTheme", encoding: none),
 )
 
-#set math.equation(numbering: "(1)")
 #show figure.where(kind: table): set figure.caption(position: top)
 
 #let url(u) = link(u, text(fill: scublue, u))

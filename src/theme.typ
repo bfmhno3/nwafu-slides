@@ -51,28 +51,33 @@
   show raw: set text(font: fonts.mono)
   set raw(theme: st.code-theme)
   show math.equation: set text(font: fonts.math)
+  // amsmath `equation` numbers display equations as (1), (2), ...
+  set math.equation(numbering: "(1)")
   set bibliography(style: "gb-7714-2015-numeric", title: none)
   show bibliography: set text(size: sizes.footnotesize)
   show footnote.entry: set text(size: sizes.scriptsize)
   show link: it => it
 
-  // Lists: primary squares; nested lists use the small size.
+  // Lists and enums: primary squares; anything nested in a list or enum uses the small size.
   let depth = state("nwafu-list-depth", 0)
   set list(
     marker: box(width: 0.528em, height: 0.528em, fill: pal.primary),
     indent: 10.6pt,
     body-indent: 5.45pt,
   )
-  show list: it => {
+  show selector(list).or(enum): it => {
     depth.update(d => d + 1)
     context {
       if depth.get() > 1 {
         // SCU page 3: nested baseline pitch 11.955 (\small), +0.51 indent, +1.16 gap above, +1.58 gap below.
         set text(size: sizes.small)
         set par(leading: 0.2em)
+        // SCU page 26 (enum in itemize): square 4.06 pt left of a nested list's marker,
+        // 1.6 pt more room below.
+        let nested-enum = it.func() == enum
         v(1.16pt)
-        move(dx: 0.51pt, it)
-        v(1.58pt)
+        move(dx: if nested-enum { 0.51pt - 4.06pt } else { 0.51pt }, it)
+        v(if nested-enum { 1.58pt + 1.6pt } else { 1.58pt })
       } else {
         it
       }
@@ -80,18 +85,23 @@
     depth.update(d => d - 1)
   }
   set enum(
-    numbering: n => text(size: 0.8em, box(
-      width: 1.188em,
-      height: 1.188em,
-      baseline: 0.211em,
-      fill: pal.primary,
-      align(center + horizon, text(
-        font: fonts.latin,
-        weight: "bold",
-        fill: pal.background,
-        str(n),
-      )),
-    )),
+    // The square hangs from a zero-height box so it never changes the line height:
+    // side 1.188em, bottom 0.211em below the baseline (em = 0.8 x item text size).
+    numbering: n => text(size: 0.8em, box(width: 1.188em, height: 0pt, place(
+      top + left,
+      dy: -(1.188em - 0.211em),
+      box(
+        width: 1.188em,
+        height: 1.188em,
+        fill: pal.primary,
+        align(center + horizon, text(
+          font: fonts.latin,
+          weight: "bold",
+          fill: pal.background,
+          str(n),
+        )),
+      ),
+    ))),
     indent: 10.6pt,
     body-indent: 5.45pt,
   )
