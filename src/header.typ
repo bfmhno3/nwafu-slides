@@ -87,19 +87,20 @@
   }
   if label != none { at-baseline(8.97, 8.52, label) }
 
-  // Divider line under the bar.
-  // The bar keeps full thickness: the cap drops straight to the bottom edge.
-  let cap = curve-pts(
-    t => (div-x + 1.99 * cx(rTP(t), t), hh - 1.99 * (cyu(rTP(t), t) + 1)),
-    90deg,
-    36deg,
-  )
-  poly(
-    ((0pt, 10.96pt), (div-x * 1pt, 10.96pt))
-      + cap
-      + ((cap.last().at(0), hh * 1pt), (0pt, hh * 1pt)),
-    fill: gradient.linear(pal.primary, pal.intersperse),
-  )
+  // Divider line under the bar. SCU beamerouterthemescu.sty: path
+  // (div-x, bottom) -- (0, bottom) -- (0, bottom - 2pt) -- plot[TP, 90..36] -- cycle,
+  // inside a picture clipped to the headline box.
+  place(top + left, block(width: page-w * 1pt, height: hh * 1pt, clip: true, {
+    poly(
+      ((div-x * 1pt, hh * 1pt), (0pt, hh * 1pt), (0pt, (hh - 1.99) * 1pt))
+        + curve-pts(
+          t => (div-x + 1.99 * cx(rTP(t), t), hh - 1.99 * cyu(rTP(t), t)),
+          90deg,
+          36deg,
+        ),
+      fill: gradient.linear(pal.primary, pal.intersperse),
+    )
+  }))
 
   // Mini-frames.
   let mf = st.miniframes
