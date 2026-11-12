@@ -124,8 +124,10 @@
   },
 )
 
-#let box-title(it, kind) = {
-  let name = it.supplement
+#let box-title(it, kind, st) = {
+  // The figure's own supplement is a `context` value (needed for `@ref`); using it here
+  // would put an introspection inside the measured title, so read the names directly.
+  let name = if it.supplement == none { none } else { st.names.at(kind) }
   let num = if it.numbering != none { it.counter.display(it.numbering) } else {
     none
   }
@@ -151,7 +153,7 @@
         let accent = accent-for(st, "theo")
         block(width: 100%, above: 15.4pt, below: 0pt, breakable: false, framed(
           accent,
-          box-title(it, "code"),
+          box-title(it, "code", st),
           {
             set align(left)
             set text(
@@ -182,7 +184,7 @@
         let accent = accent-for(st, style)
         block(width: 100%, above: 15.4pt, below: 0pt, breakable: false, framed(
           accent,
-          box-title(it, k),
+          box-title(it, k, st),
           {
             set align(left)
             set text(fill: st.palette.normal-text)
