@@ -121,6 +121,12 @@
       let g = fa(code, size: size * 1pt, fill: pal.auxiliary)
       maybe-link(target, g, size)
     }
+    // SCU: \faCaretLeft\hskip-.05em\faCaretLeft
+    let double-caret(code, target) = {
+      ic(code, 4.981, target: target)
+      h(-0.05 * 4.981pt)
+      ic(code, 4.981, target: target)
+    }
     let frames = info.frames
     let sub = info.cur-sub
     let subs = info.subs
@@ -144,52 +150,22 @@
         ic(caret-right, 4.981, target: next-target),
       ),
       "2": (
-        {
-          maybe-link(
-            first-main,
-            fa(
-              caret-left,
-              size: 4.981pt,
-              fill: pal.auxiliary,
-            ),
-            4.981,
-          )
-          maybe-link(
-            first-main,
-            fa(
-              caret-left,
-              size: 4.981pt,
-              fill: pal.auxiliary,
-            ),
-            4.981,
-          )
-        },
+        double-caret(caret-left, first-main),
         ic(search, 4.483),
-        {
-          maybe-link(
-            last-main,
-            fa(
-              caret-right,
-              size: 4.981pt,
-              fill: pal.auxiliary,
-            ),
-            4.981,
-          )
-          maybe-link(
-            last-main,
-            fa(
-              caret-right,
-              size: 4.981pt,
-              fill: pal.auxiliary,
-            ),
-            4.981,
-          )
-        },
+        double-caret(caret-right, last-main),
       ),
       "3": (
         ic(reply, 4.483),
         ic(expand, 4.981),
-        scale(x: -100%, origin: center + horizon, ic(reply, 4.483)),
+        {
+          // A bare `scale` is block-level and would drop out of the line.
+          let reply-icon = ic(reply, 4.483)
+          box(width: measure(reply-icon).width, scale(
+            x: -100%,
+            origin: center + horizon,
+            reply-icon,
+          ))
+        },
       ),
     )
     let row = {

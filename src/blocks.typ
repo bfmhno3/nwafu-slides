@@ -110,7 +110,16 @@
       set text(top-edge: "baseline", bottom-edge: "baseline")
       title-text
     })
-    if icon != none { place(top + right, dx: -1.49pt, dy: 2pt, icon) }
+    // SCU: node at (frame.east - 1.5pt, title.north - 2pt), anchor north east, with
+    // TikZ's default inner sep of 0.3333em (3.636pt) around the icon.
+    if icon != none {
+      place(
+        top + right,
+        dx: -(1.49 + 3.636) * 1pt,
+        dy: (2 + 3.636 + 0.85) * 1pt,
+        icon,
+      )
+    }
     inner
   },
 )
@@ -224,6 +233,9 @@
 /// SCU `scutcbrb` / `scutcbyg`: gradient-framed box with a translucent interior.
 #let color-box(c1, c2, title: none, lower: none, body) = block(
   width: 100%,
+  // Same gap above as theorem and code boxes (SCU puts \medskip before them).
+  above: 15.4pt,
+  below: 0pt,
   breakable: false,
   radius: 4.25pt,
   fill: gradient.linear(
