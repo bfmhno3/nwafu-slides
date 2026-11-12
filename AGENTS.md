@@ -6,7 +6,7 @@ Unofficial Typst (Touying 0.8) slide theme for 西北农林科技大学 (Northwe
 
 - `lib.typ`: Package entrypoint. Re-exports Touying, then the theme API (`nwafu-theme`, `slide`, `title-slide`, `outline-slide`, blocks, utilities, `sizes`, `fa`).
 - `src/`: Theme source, one concern per file: `colors` (palette, `tint`/`shade`), `fonts` (size table, font stacks, Font Awesome helpers), `shapes` (SCU curve maths, absolute placement helpers), `nav` (frame, section and subsection queries shared by header, footer and outline), `background`, `header`, `footer`, `title`, `outline`, `blocks` (theorem family, code block, color boxes), `utils`, `theme` (entry, `slide`, section hook).
-- `assets/`: Logos (`logo-name.svg`, `emblem.svg`, `name-cn-white.svg`, `emblem-watermark.svg`), the title-slide building sketch `landmarks/sanhao.png` (三号教学楼; an AI pen-sketch redrawing of a Commons photo, workflow in `.agent/skills/campus-landmark/SKILL.md`, sources in `assets/source/landmarks/CREDITS.md`, rebuilt with `just landmarks`), and `code.tmTheme`.
+- `assets/`: Logos (`logo-name.svg`, `emblem.svg`, `name-cn-white.svg`, `emblem-watermark.svg`), the title-slide building sketch `landmarks/sanhao.png` (三号教学楼; an AI pen-sketch redrawing of a Commons photo, workflow in `.agent/skills/campus-landmark/SKILL.md`, credits and license in `assets/landmarks/CREDITS.md`, rebuilt with `just landmarks`), and `code.tmTheme`.
 - `template/`: Demo deck and the Typst Universe template (`main.typ`, `refs.bib`).
 - `tests/fidelity/`: Page-for-page port of SCU `main.tex` used to compare against the reference PDF.
 - `.github/workflows/ci.yml`: Runs `just check` in the Nix devShell and uploads PDFs.

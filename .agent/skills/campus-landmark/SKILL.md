@@ -48,7 +48,7 @@ What the earlier attempts taught:
 1. `src/landmarks.typ`: add `<name>` to `landmark-names` and extend the doc comment.
 2. `src/theme.typ`: the default of the `landmark` argument is `landmark-image("sanhao")`. Change it only if the new building should become the default.
 3. `template/main.typ`: update the comment on the `landmark:` example in the 封面建筑插图 slide.
-4. `assets/source/landmarks/CREDITS.md`: one row per reference photo (file name, license, flipped or cropped).
+4. `assets/landmarks/CREDITS.md`: one row per reference photo (file name, author, URL, license, flipped or cropped). The PNG inherits the most restrictive photo license (CC BY-SA means the PNG is CC BY-SA); state that in the file, and add the license to the README's license table.
 5. `AGENTS.md`: update the `assets/` line.
 6. Run `nix develop -c just check`, then render page 1 (`typst compile --root . --ignore-system-fonts --pages 1 --ppi 150 template/main.typ out/title.png` inside the devShell) and look at it: the sketch must not collide with the author and institution lines, and its lines must stay readable on the gradient.
 

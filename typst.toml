@@ -3,12 +3,24 @@ name = "nwafu-slides"
 version = "0.1.0"
 entrypoint = "lib.typ"
 authors = ["bfmhno3 <https://github.com/bfmhno3>"]
-license = "MIT"
+license = "MIT AND CC-BY-SA-4.0"
 description = "Unofficial Touying slide theme for Northwest A&F University (西北农林科技大学)"
+repository = "https://github.com/bfmhno3/nwafu-slides"
 keywords = ["nwafu", "touying", "slides", "presentation", "西北农林科技大学"]
 categories = ["presentation"]
 compiler = "0.15.0"
-exclude = ["tests", ".github", "flake.nix", "flake.lock", "justfile", "AGENTS.md", ".envrc", "out"]
+exclude = [
+  "tests",
+  ".github",
+  ".agent",
+  ".envrc",
+  "flake.nix",
+  "flake.lock",
+  "justfile",
+  "AGENTS.md",
+  "out",
+  "assets/source",
+]
 
 [template]
 path = "template"
