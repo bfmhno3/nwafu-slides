@@ -43,6 +43,20 @@
   p.at(1) * 1pt,
 ))
 
+/// Link whose clickable area covers the glyphs. Chrome text uses zero-height text
+/// edges (see `at-baseline`), so a plain `link` would only cover the baseline.
+/// `size` is the font size of `body` in pt.
+#let hit-link(dest, body, size) = context {
+  let w = measure(body).width
+  box(width: w, {
+    body
+    place(top + left, dy: -0.85 * size * 1pt, link(dest, box(
+      width: w,
+      height: 1.2 * size * 1pt,
+    )))
+  })
+}
+
 /// Place `body` so its baseline sits at page y and its left edge at page x.
 #let at-baseline(x, y, body) = place(top + left, dx: x * 1pt, dy: y * 1pt, {
   set text(top-edge: "baseline", bottom-edge: "baseline")

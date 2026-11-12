@@ -57,12 +57,18 @@
           for (i, s) in secs.enumerate() {
             if i > 0 { h(4fr) }
             let current = info.cur-sec != none and s.loc == info.cur-sec.loc
-            link(s.loc, text(
-              fill: if current { pal.background } else {
-                tint(pal.primary, 50%)
-              },
-              s.body,
-            ))
+            hit-link(
+              s.loc,
+              text(
+                size: sizes.scriptsize,
+                weight: "bold",
+                fill: if current { pal.background } else {
+                  tint(pal.primary, 50%)
+                },
+                s.body,
+              ),
+              sizes.scriptsize / 1pt,
+            )
           }
           h(1fr)
         },
@@ -82,14 +88,16 @@
   if label != none { at-baseline(8.97, 8.52, label) }
 
   // Divider line under the bar.
+  // The bar keeps full thickness: the cap drops straight to the bottom edge.
+  let cap = curve-pts(
+    t => (div-x + 1.99 * cx(rTP(t), t), hh - 1.99 * (cyu(rTP(t), t) + 1)),
+    90deg,
+    36deg,
+  )
   poly(
     ((0pt, 10.96pt), (div-x * 1pt, 10.96pt))
-      + curve-pts(
-        t => (div-x + 1.99 * cx(rTP(t), t), hh - 1.99 * (cyu(rTP(t), t) + 1)),
-        90deg,
-        36deg,
-      )
-      + ((0pt, hh * 1pt),),
+      + cap
+      + ((cap.last().at(0), hh * 1pt), (0pt, hh * 1pt)),
     fill: gradient.linear(pal.primary, pal.intersperse),
   )
 

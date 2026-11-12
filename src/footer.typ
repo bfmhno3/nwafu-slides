@@ -119,7 +119,7 @@
   if st.navigation.len() > 0 {
     let ic(code, size, target: none) = {
       let g = fa(code, size: size * 1pt, fill: pal.auxiliary)
-      maybe-link(target, g)
+      maybe-link(target, g, size)
     }
     let frames = info.frames
     let sub = info.cur-sub
@@ -145,29 +145,45 @@
       ),
       "2": (
         {
-          maybe-link(first-main, fa(
-            caret-left,
-            size: 4.981pt,
-            fill: pal.auxiliary,
-          ))
-          maybe-link(first-main, fa(
-            caret-left,
-            size: 4.981pt,
-            fill: pal.auxiliary,
-          ))
+          maybe-link(
+            first-main,
+            fa(
+              caret-left,
+              size: 4.981pt,
+              fill: pal.auxiliary,
+            ),
+            4.981,
+          )
+          maybe-link(
+            first-main,
+            fa(
+              caret-left,
+              size: 4.981pt,
+              fill: pal.auxiliary,
+            ),
+            4.981,
+          )
         },
         ic(search, 4.483),
         {
-          maybe-link(last-main, fa(
-            caret-right,
-            size: 4.981pt,
-            fill: pal.auxiliary,
-          ))
-          maybe-link(last-main, fa(
-            caret-right,
-            size: 4.981pt,
-            fill: pal.auxiliary,
-          ))
+          maybe-link(
+            last-main,
+            fa(
+              caret-right,
+              size: 4.981pt,
+              fill: pal.auxiliary,
+            ),
+            4.981,
+          )
+          maybe-link(
+            last-main,
+            fa(
+              caret-right,
+              size: 4.981pt,
+              fill: pal.auxiliary,
+            ),
+            4.981,
+          )
         },
       ),
       "3": (

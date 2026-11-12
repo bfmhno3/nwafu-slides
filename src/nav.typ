@@ -1,3 +1,4 @@
+#import "shapes.typ": hit-link
 // Document-structure queries shared by header, footer and outline.
 // Every slide emits one <nwafu-frame> marker (value: true on appendix slides).
 // Sections are <nwafu-section> metadata emitted by the section hook (no page of their own).
@@ -97,6 +98,6 @@
   if before.len() == 0 { none } else { before.last() }
 }
 
-#let maybe-link(frame, body) = if frame == none { body } else {
-  link(frame.loc, body)
+#let maybe-link(frame, body, size) = if frame == none { body } else {
+  hit-link(frame.loc, body, size)
 }

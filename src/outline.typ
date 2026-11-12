@@ -69,24 +69,32 @@
           str(idx),
         )),
       ))
-      at-baseline(x + 17.28, y, link(s.loc, text(
-        size: sizes.normalsize,
-        weight: "bold",
-        fill: c,
-        s.body,
-      )))
+      at-baseline(x + 17.28, y, hit-link(
+        s.loc,
+        text(
+          size: sizes.normalsize,
+          weight: "bold",
+          fill: c,
+          s.body,
+        ),
+        sizes.normalsize / 1pt,
+      ))
       if current {
         for sub in info.subs {
           y += sub-pitch
           let is-sub = info.cur-sub != none and sub.loc == info.cur-sub.loc
           abs-rect(x + 17.28, y - 5.76, 5.76, 5.76, fill: pal.primary)
-          at-baseline(x + 28.8, y, link(sub.loc, text(
-            size: sizes.normalsize,
-            fill: if is-sub { pal.normal-text } else {
-              tint(pal.normal-text, 20%)
-            },
-            sub.body,
-          )))
+          at-baseline(x + 28.8, y, hit-link(
+            sub.loc,
+            text(
+              size: sizes.normalsize,
+              fill: if is-sub { pal.normal-text } else {
+                tint(pal.normal-text, 20%)
+              },
+              sub.body,
+            ),
+            sizes.normalsize / 1pt,
+          ))
         }
       }
       y += section-pitch
